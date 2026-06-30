@@ -1,0 +1,32 @@
+$main-color: blue;
+
+
+
+body{
+    font-family:'Courier New', Courier, monospace;
+    background-color: green;
+
+    h1{
+        color: $main-color;
+        text-align: center;
+    }
+}
+
+.button{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: $main-color;
+
+    &:hover{
+        background-color: darken($main-color, 10%)
+    }
+}
+
+@mixin respond-to($breakpoint){
+    @if $breakpoint == tablet{
+        @media (max-width: 1024) {@content;}
+    }
+    @if $breakpoint == mobile{
+        @media (max-width: 768) {@content;}
+    }
+}
